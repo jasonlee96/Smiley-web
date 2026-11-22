@@ -219,4 +219,12 @@ export const tradingApi = {
         timeout: 45000,
       })
       .then((r) => r.data),
+
+  getReconciliation: (sendPush = false) =>
+    client
+      .get<import('../types/trading').TradingReconciliationReport>('/trading/reconciliation', {
+        params: sendPush ? { push: 'true' } : undefined,
+        timeout: 30000,
+      })
+      .then((r) => r.data),
 }

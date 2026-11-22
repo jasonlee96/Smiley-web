@@ -24,6 +24,7 @@ import AiThesisCard from './AiThesisCard'
 import TradingAlertModal from './TradingAlertModal'
 import MonthlyDcaTab from './MonthlyDcaTab'
 import DividendCalendarTab from './DividendCalendarTab'
+import ReconciliationTab from './ReconciliationTab'
 import {
   useTradingWatchlist,
   useTradingSnapshot,
@@ -72,7 +73,7 @@ function signalMeta(sig: TechnicalSignal) {
 }
 
 export default function TradingPage() {
-  const [activeView, setActiveView] = useState<'monthly_dca' | 'dividend_calendar' | 'terminal'>('monthly_dca')
+  const [activeView, setActiveView] = useState<'monthly_dca' | 'dividend_calendar' | 'terminal' | 'reconciliation'>('monthly_dca')
   const [tickerInput, setTickerInput] = useState('BTC')
   const [assetTypeHint, setAssetTypeHint] = useState<'auto' | AssetType>('auto')
   const [timeframe, setTimeframe] = useState<Timeframe>('1d')
@@ -369,6 +370,27 @@ export default function TradingPage() {
           >
             <span>📈 Technical Terminal &amp; Chart</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveView('reconciliation')}
+            style={{
+              padding: '8px 16px',
+              borderRadius: 8,
+              border: activeView === 'reconciliation' ? '1px solid rgba(16, 185, 129, 0.5)' : '1px solid transparent',
+              background: activeView === 'reconciliation' ? 'rgba(16, 185, 129, 0.14)' : 'transparent',
+              color: activeView === 'reconciliation' ? '#34d399' : 'var(--text-secondary)',
+              fontWeight: 700,
+              fontSize: 13,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              transition: 'all 0.15s',
+            }}
+          >
+            <span>🛡️ Reconciliation</span>
+          </button>
         </div>
 
         {/* Search & Fetch Control Bar */}
@@ -562,6 +584,8 @@ export default function TradingPage() {
         />
       ) : activeView === 'dividend_calendar' ? (
         <DividendCalendarTab />
+      ) : activeView === 'reconciliation' ? (
+        <ReconciliationTab />
       ) : (
       /* Main Layout: Left Watchlist Rail + Right Analysis Workbench */
       <div className="trading-main-grid">

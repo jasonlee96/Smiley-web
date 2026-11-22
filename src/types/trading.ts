@@ -605,3 +605,67 @@ export interface DividendCalendarResponse {
   months: DividendCalendarMonth[]
   generated_at: string
 }
+
+export interface ReconciliationOpenPosition {
+  symbol: string
+  units: number
+  avgCost: number
+  costBasis: number
+  lastPrice: number | null
+  marketValue: number | null
+  unrealizedPnl: number | null
+  unrealizedPct: number | null
+}
+
+export interface ReconciliationEnv {
+  tradeEnv: 'SIMULATE' | 'REAL'
+  budget: {
+    trade_env: 'SIMULATE' | 'REAL'
+    allocated_budget: number
+    used_budget: number
+    sell_proceeds_recycled: number
+    realized_profit: number
+    reserved_pending: number
+    available_bot_balance: number
+    unreserved_bot_balance: number
+  }
+  realizedPnl: number
+  unrealizedPnl: number
+  netPnl: number
+  openPositions: ReconciliationOpenPosition[]
+}
+
+export interface TradingReconciliationReport {
+  ranAt: string
+  allInPlan: boolean
+  warnings: string[]
+  planStatus: {
+    monitorEnabled: boolean
+    phase1SimulateEnabled: boolean
+    phase1RealEnabled: boolean
+    phase2SimulateEnabled: boolean
+    phase2RealEnabled: boolean
+    rlPolicyKey: string | null
+    rlEpisodesTrained: number
+    rlWinEpisodes: number
+    rlLossEpisodes: number
+    rlAvgReward: number | null
+    newsCachedCount: number
+    newsLatestAt: string | null
+    lastMonitorRunAt: string | null
+    lastMonitorStatus: string | null
+    unloggedExecutedOrders: number
+    pendingApprovalsCount: number
+  }
+  watchlist: {
+    total: number
+    alertsEnabledCount: number
+    freshSnapshotsCount: number
+    staleOrMissingSymbols: string[]
+    unwatchedOpenHoldings: string[]
+  }
+  environments: {
+    SIMULATE: ReconciliationEnv
+    REAL: ReconciliationEnv
+  }
+}
