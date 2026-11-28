@@ -25,6 +25,7 @@ import TradingAlertModal from './TradingAlertModal'
 import MonthlyDcaTab from './MonthlyDcaTab'
 import DividendCalendarTab from './DividendCalendarTab'
 import ReconciliationTab from './ReconciliationTab'
+import ScanHistoryTab from './ScanHistoryTab'
 import {
   useTradingWatchlist,
   useTradingSnapshot,
@@ -73,7 +74,7 @@ function signalMeta(sig: TechnicalSignal) {
 }
 
 export default function TradingPage() {
-  const [activeView, setActiveView] = useState<'monthly_dca' | 'dividend_calendar' | 'terminal' | 'reconciliation'>('monthly_dca')
+  const [activeView, setActiveView] = useState<'monthly_dca' | 'dividend_calendar' | 'terminal' | 'reconciliation' | 'scan_history'>('monthly_dca')
   const [tickerInput, setTickerInput] = useState('BTC')
   const [assetTypeHint, setAssetTypeHint] = useState<'auto' | AssetType>('auto')
   const [timeframe, setTimeframe] = useState<Timeframe>('1d')
@@ -391,6 +392,27 @@ export default function TradingPage() {
           >
             <span>🛡️ Reconciliation</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveView('scan_history')}
+            style={{
+              padding: '8px 16px',
+              borderRadius: 8,
+              border: activeView === 'scan_history' ? '1px solid rgba(56, 189, 248, 0.5)' : '1px solid transparent',
+              background: activeView === 'scan_history' ? 'rgba(56, 189, 248, 0.14)' : 'transparent',
+              color: activeView === 'scan_history' ? '#38bdf8' : 'var(--text-secondary)',
+              fontWeight: 700,
+              fontSize: 13,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              transition: 'all 0.15s',
+            }}
+          >
+            <span>🔍 Scan History</span>
+          </button>
         </div>
 
         {/* Search & Fetch Control Bar */}
@@ -586,6 +608,8 @@ export default function TradingPage() {
         <DividendCalendarTab />
       ) : activeView === 'reconciliation' ? (
         <ReconciliationTab />
+      ) : activeView === 'scan_history' ? (
+        <ScanHistoryTab />
       ) : (
       /* Main Layout: Left Watchlist Rail + Right Analysis Workbench */
       <div className="trading-main-grid">

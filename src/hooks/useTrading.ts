@@ -184,6 +184,14 @@ export function useTradingProposals() {
   })
 }
 
+export function useTradingScanHistory(tradeEnv?: 'SIMULATE' | 'REAL', limit = 20) {
+  return useQuery({
+    queryKey: ['trading', 'scan-history', tradeEnv, limit],
+    queryFn: () => tradingApi.getScanHistory(tradeEnv, limit),
+    refetchInterval: 45000,
+  })
+}
+
 export function useCreateProposal() {
   const qc = useQueryClient()
   return useMutation({
@@ -201,6 +209,7 @@ export function useBotProposalReview() {
     mutationFn: tradingApi.runBotProposalReview,
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['trading', 'proposals'] })
+      qc.invalidateQueries({ queryKey: ['trading', 'scan-history'] })
       qc.invalidateQueries({ queryKey: ['trading', 'dca-ranking'] })
       qc.invalidateQueries({ queryKey: ['trading', 'bot-wallet'] })
       qc.invalidateQueries({ queryKey: ['trading', 'rl-status'] })

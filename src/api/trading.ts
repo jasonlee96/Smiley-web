@@ -227,4 +227,33 @@ export const tradingApi = {
         timeout: 30000,
       })
       .then((r) => r.data),
+
+  getScanHistory: (trade_env?: 'SIMULATE' | 'REAL', limit = 150) =>
+    client
+      .get<{
+        logs: Array<{
+          id: number
+          scan_run_id: string
+          trade_env: 'SIMULATE' | 'REAL'
+          source: 'watchlist' | 'discovery'
+          symbol: string
+          market: string
+          price: number | null
+          dca_score: number | null
+          min_dca_floor: number | null
+          rl_q_score: number | null
+          macro_regime: string | null
+          news_risk: string | null
+          est_cost: number | null
+          unreserved_balance: number | null
+          outcome: 'pass' | 'fail'
+          failed_gate: string | null
+          reason: string
+          conditions: Array<{ gate: string; pass: boolean; detail: string }>
+          created_at: string
+        }>
+      }>('/trading/scan-history', {
+        params: { ...(trade_env ? { trade_env } : {}), limit },
+      })
+      .then((r) => r.data),
 }
