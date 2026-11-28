@@ -230,6 +230,8 @@ export interface TradingMonitorSettings {
   phase1_real_enabled?: boolean
   phase2_simulate_enabled?: boolean
   phase2_real_enabled?: boolean
+  simulate_buy_cooldown_days?: number
+  real_buy_cooldown_days?: number
 }
 
 export interface PhaseOnboardingConfig {

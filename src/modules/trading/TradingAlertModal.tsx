@@ -72,6 +72,8 @@ export default function TradingAlertModal({
     phase1_real_enabled: true,
     phase2_simulate_enabled: true,
     phase2_real_enabled: true,
+    simulate_buy_cooldown_days: 3,
+    real_buy_cooldown_days: 14,
   })
   const [targetEdits, setTargetEdits] = useState<
     Record<number, { above: string; below: string; enabled: boolean; saved?: boolean }>
@@ -724,6 +726,68 @@ export default function TradingAlertModal({
                         </label>
                       )
                     })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Bot Buy Cooldown Settings */}
+              <div
+                style={{
+                  padding: '14px 16px',
+                  borderRadius: 10,
+                  background: 'rgba(255,255,255,0.025)',
+                  border: '1px solid var(--border)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 10,
+                }}
+              >
+                <div>
+                  <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 14 }}>
+                    Post-Execution Buy Cooldown (Days)
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                    Minimum days to wait before the bot re-stages another BUY proposal for the same ticker after an executed trade.
+                  </div>
+                </div>
+                <div className="trading-two-col">
+                  <div>
+                    <label style={{ fontSize: 11, color: 'var(--text-secondary)', display: 'block', marginBottom: 4 }}>
+                      🧪 SIMULATE Cooldown (days)
+                    </label>
+                    <input
+                      className="input"
+                      type="number"
+                      min={0}
+                      max={90}
+                      value={form.simulate_buy_cooldown_days ?? 3}
+                      onChange={(e) =>
+                        setForm((f) => ({
+                          ...f,
+                          simulate_buy_cooldown_days: Math.max(0, Math.min(90, parseInt(e.target.value || '0', 10) || 0)),
+                        }))
+                      }
+                      style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 12 }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ fontSize: 11, color: 'var(--text-secondary)', display: 'block', marginBottom: 4 }}>
+                      💵 REAL Cooldown (days)
+                    </label>
+                    <input
+                      className="input"
+                      type="number"
+                      min={0}
+                      max={90}
+                      value={form.real_buy_cooldown_days ?? 14}
+                      onChange={(e) =>
+                        setForm((f) => ({
+                          ...f,
+                          real_buy_cooldown_days: Math.max(0, Math.min(90, parseInt(e.target.value || '0', 10) || 0)),
+                        }))
+                      }
+                      style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 12 }}
+                    />
                   </div>
                 </div>
               </div>
