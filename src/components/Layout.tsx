@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   CheckSquare, TrendingUp, Server, Activity, Cloud, Mail, Plane, LogOut,
-  SplitSquareVertical, BarChart2, Wrench, Wallet, Receipt, LayoutGrid, LineChart, PieChart,
+  SplitSquareVertical, BarChart2, Wrench, Wallet, Receipt, LayoutGrid, LineChart, PieChart, Cpu,
 } from 'lucide-react'
 import { useFxRecommendation } from '../hooks/useRates'
 import { useTradingAlerts } from '../hooks/useTrading'
@@ -16,8 +16,9 @@ const PRIMARY_NAV = [
 ]
 
 const OVERFLOW_NAV = [
-  { to: '/internal/portfolio',  label: 'Portfolio', icon: PieChart },
-  { to: '/internal/ec2',        label: 'EC2',      icon: Server },
+  { to: '/internal/portfolio',  label: 'Portfolio',   icon: PieChart },
+  { to: '/internal/engine',     label: 'Engine Flow', icon: Cpu },
+  { to: '/internal/ec2',        label: 'EC2',         icon: Server },
   { to: '/internal/jobs',       label: 'Jobs',     icon: Activity },
   { to: '/internal/weather',    label: 'Weather',  icon: Cloud },
   { to: '/internal/mail',       label: 'Mail',     icon: Mail },
