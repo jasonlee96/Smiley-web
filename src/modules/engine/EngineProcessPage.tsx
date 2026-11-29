@@ -65,6 +65,7 @@ const STAGES: StageDef[] = [
       'Crypto Bucket: Checks BTC trend structure & volatility as the macro beta filter for altcoins (ETH, SOL, etc.).',
       'Classifies market into: risk_on, neutral, risk_off_caution, or panic_capitulation (score -1.0 to +1.0).',
       'Computes Relative Strength Alpha: Ticker Return (5d / 20d) minus Benchmark Index Return (5d / 20d).',
+      'Regime Flip Alerts: Tracks previous regime in app_settings and sends Push/Slack alerts when a market flips.',
     ],
     outputs: ['MarketRegimeSnapshot (2h TTL cache)', 'Regime Score (-1.0 to +1.0)', 'Alpha 5d & Alpha 20d vs Index'],
     fileHint: 'trading-regime.ts',
