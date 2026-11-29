@@ -16,7 +16,14 @@ export default function ScanHistoryTab() {
   const [limit, setLimit] = useState<number>(20)
 
   const queryEnv = tradeEnv === 'ALL' ? undefined : tradeEnv
-  const { data, isLoading, isFetching, refetch } = useTradingScanHistory(queryEnv, limit)
+  const queryOutcome = outcomeFilter === 'all' ? undefined : outcomeFilter
+  const querySource = sourceFilter === 'all' ? undefined : sourceFilter
+  const { data, isLoading, isFetching, refetch } = useTradingScanHistory(
+    queryEnv,
+    limit,
+    queryOutcome,
+    querySource,
+  )
   const botReviewMutation = useBotProposalReview()
 
   const logs = data?.logs || []

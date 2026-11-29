@@ -184,10 +184,15 @@ export function useTradingProposals() {
   })
 }
 
-export function useTradingScanHistory(tradeEnv?: 'SIMULATE' | 'REAL', limit = 20) {
+export function useTradingScanHistory(
+  tradeEnv?: 'SIMULATE' | 'REAL',
+  limit = 20,
+  outcome?: 'pass' | 'fail',
+  source?: 'watchlist' | 'discovery',
+) {
   return useQuery({
-    queryKey: ['trading', 'scan-history', tradeEnv, limit],
-    queryFn: () => tradingApi.getScanHistory(tradeEnv, limit),
+    queryKey: ['trading', 'scan-history', tradeEnv, limit, outcome, source],
+    queryFn: () => tradingApi.getScanHistory(tradeEnv, limit, outcome, source),
     refetchInterval: 45000,
   })
 }

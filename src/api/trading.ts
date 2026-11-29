@@ -228,7 +228,12 @@ export const tradingApi = {
       })
       .then((r) => r.data),
 
-  getScanHistory: (trade_env?: 'SIMULATE' | 'REAL', limit = 150) =>
+  getScanHistory: (
+    trade_env?: 'SIMULATE' | 'REAL',
+    limit = 150,
+    outcome?: 'pass' | 'fail',
+    source?: 'watchlist' | 'discovery',
+  ) =>
     client
       .get<{
         logs: Array<{
@@ -253,7 +258,12 @@ export const tradingApi = {
           created_at: string
         }>
       }>('/trading/scan-history', {
-        params: { ...(trade_env ? { trade_env } : {}), limit },
+        params: {
+          ...(trade_env ? { trade_env } : {}),
+          ...(outcome ? { outcome } : {}),
+          ...(source ? { source } : {}),
+          limit,
+        },
       })
       .then((r) => r.data),
 
