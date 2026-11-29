@@ -256,4 +256,11 @@ export const tradingApi = {
         params: { ...(trade_env ? { trade_env } : {}), limit },
       })
       .then((r) => r.data),
+
+  getPortfolio: () =>
+    client
+      .get<import('../types/trading').PortfolioDashboardResponse>('/trading/portfolio', {
+        timeout: 25000,
+      })
+      .then((r) => r.data),
 }

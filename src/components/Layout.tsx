@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   CheckSquare, TrendingUp, Server, Activity, Cloud, Mail, Plane, LogOut,
-  SplitSquareVertical, BarChart2, Wrench, Wallet, Receipt, LayoutGrid, LineChart,
+  SplitSquareVertical, BarChart2, Wrench, Wallet, Receipt, LayoutGrid, LineChart, PieChart,
 } from 'lucide-react'
 import { useFxRecommendation } from '../hooks/useRates'
 import { useTradingAlerts } from '../hooks/useTrading'
@@ -11,6 +11,7 @@ const PRIMARY_NAV = [
   { to: '/internal/todos',      label: 'Todos',     icon: CheckSquare },
   { to: '/internal/rates',      label: 'Rates',     icon: TrendingUp },
   { to: '/internal/trading',    label: 'Trading',   icon: LineChart },
+  { to: '/internal/portfolio',  label: 'Portfolio', icon: PieChart },
   { to: '/internal/net-worth',  label: 'Net Worth', icon: Wallet },
   { to: '/internal/expenses',   label: 'Expenses',  icon: Receipt },
 ]

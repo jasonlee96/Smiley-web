@@ -343,3 +343,12 @@ export function useDividendCalendar(trdEnv: 'ALL' | 'SIMULATE' | 'REAL' = 'ALL',
     staleTime: 5 * 60 * 1000,
   })
 }
+
+export function usePortfolio() {
+  return useQuery({
+    queryKey: ['trading', 'portfolio'],
+    queryFn: () => tradingApi.getPortfolio(),
+    staleTime: 60 * 1000,
+    refetchInterval: 2 * 60 * 1000,
+  })
+}

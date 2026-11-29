@@ -671,3 +671,87 @@ export interface TradingReconciliationReport {
     REAL: ReconciliationEnv
   }
 }
+
+export interface PortfolioHolding {
+  symbol: string
+  name: string
+  asset_type: AssetType
+  currency: string
+  trade_env: 'SIMULATE' | 'REAL'
+  total_units: number
+  bought_units: number
+  sold_units: number
+  sellable_units: number
+  total_invested: number
+  avg_cost: number
+  current_price: number
+  day_change_pct: number | null
+  market_value: number
+  weight_pct: number
+  unrealized_pnl: number
+  unrealized_pnl_pct: number
+  realized_pnl: number
+  total_return: number
+  tranche_count: number
+  last_bought_at: string
+  below_avg_cost: boolean
+  price_updated_at: string | null
+}
+
+export interface PortfolioAccount {
+  id: 'SIMULATE' | 'REAL'
+  label: string
+  trade_env: 'SIMULATE' | 'REAL'
+  budget: BotWalletResponse['budget']
+  moomoo: BotWalletResponse['moomoo']
+  summary: {
+    holdings_count: number
+    total_invested: number
+    total_market_value: number
+    cash_available: number
+    total_account_value: number
+    unrealized_pnl: number
+    unrealized_pnl_pct: number
+    realized_pnl: number
+    net_pnl: number
+    net_return_pct: number
+  }
+  leaders: {
+    best_performer: PortfolioHolding | null
+    worst_performer: PortfolioHolding | null
+    top_gainer_dollar: PortfolioHolding | null
+    largest_position: PortfolioHolding | null
+  }
+  allocation: Array<{
+    asset_type: string
+    market_value: number
+    invested: number
+    count: number
+    pct: number
+  }>
+  holdings: PortfolioHolding[]
+}
+
+export interface PortfolioDashboardResponse {
+  generated_at: string
+  active_trade_env: 'SIMULATE' | 'REAL'
+  combined: {
+    holdings_count: number
+    total_invested: number
+    total_market_value: number
+    cash_available: number
+    total_account_value: number
+    unrealized_pnl: number
+    unrealized_pnl_pct: number
+    realized_pnl: number
+    net_pnl: number
+    net_return_pct: number
+    best_account_id: 'SIMULATE' | 'REAL' | null
+    best_performer: PortfolioHolding | null
+    worst_performer: PortfolioHolding | null
+    top_gainer_dollar: PortfolioHolding | null
+    largest_position: PortfolioHolding | null
+  }
+  accounts: PortfolioAccount[]
+  recent_trades: AccumulationEntry[]
+}
