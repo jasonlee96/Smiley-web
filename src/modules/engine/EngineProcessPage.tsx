@@ -112,10 +112,10 @@ const STAGES: StageDef[] = [
     icon: <ShieldCheck size={18} />,
     checks: [
       'Gate 1 — DCA Floor: Must meet minimum DCA score configured for SIMULATE or REAL.',
-      'Gate 2 — News & Macro Guardrail: Blocks new BUYs if severe_negative_catalyst is active.',
-      'Gate 3 — Bot Wallet Budget: Order cost must fit within unreserved_bot_balance (never touches personal holdings).',
-      'Gate 4 — Position Isolation: SELLs can only sell bot-owned units in that exact environment (SIMULATE or REAL).',
-      'Hourly Re-Evaluation: Monitors pending proposals for price drift (CANCEL_CHASE_RISK) and open positions for take-profit.',
+      'Gate 2 — News & Macro Guardrail: Blocks new BUYs if severe_negative_catalyst is active; scales size 0.75× in Risk-Off/Panic or 1.5× in Risk-On.',
+      'Gate 3 — 25% Concentration Cap: Blocks BUY if single-ticker exposure exceeds 25% of allocated budget (when budget ≥ $500).',
+      'Gate 4 — Bot Wallet & Isolation: Order cost must fit unreserved_bot_balance; SELLs only touch bot-owned units in that env.',
+      'Hourly Exit & Trailing Lock: Full TP (+18%), Macro Risk-Off Lock (+10%), ATR Trailing Lock (+6% & < EMA21 - 0.5×ATR), and Chase Cancel.',
     ],
     outputs: ['Staged Proposal (pending_approval)', 'Scan History Log (pass / fail gates)', 'Moomoo OpenD Execution on Approval'],
     fileHint: 'trading-monitor.ts · trading_order_proposals',
@@ -706,10 +706,11 @@ export default function EngineProcessPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {[
               { gate: '1. Min DCA Floor', pass: 'Score ≥ env floor (e.g. 58+)', fail: 'WAIT_SKIP logged' },
-              { gate: '2. Phase 1 RL Edge', pass: 'Positive Q-reward in regime', fail: 'Penalized if overextended' },
+              { gate: '2. Phase 1 RL & Sizing', pass: 'Q ≥ 0% · 0.75×–1.5× regime mult', fail: 'Penalized / capped in Risk-Off' },
               { gate: '3. Phase 2 News Risk', pass: 'No severe negative catalyst', fail: 'Blocked / CANCEL_NEWS_RISK' },
-              { gate: '4. Bot Wallet Cash', pass: 'Cost ≤ unreserved balance', fail: 'Insufficient Bot Wallet' },
-              { gate: '5. Chase & Drift Check', pass: 'Price within dip/chase band', fail: 'CANCEL_CHASE_RISK on review' },
+              { gate: '4. 25% Concentration Cap', pass: 'Ticker ≤ 25% of budget', fail: 'Blocked (concentration_cap)' },
+              { gate: '5. Bot Wallet Cash', pass: 'Cost ≤ unreserved balance', fail: 'Insufficient Bot Wallet' },
+              { gate: '6. ATR & Exit Trailing', pass: 'Hold above EMA21 - 0.5×ATR', fail: 'ATR / Risk-Off Profit Lock' },
             ].map((g) => (
               <div
                 key={g.gate}
