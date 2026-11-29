@@ -11,12 +11,12 @@ const PRIMARY_NAV = [
   { to: '/internal/todos',      label: 'Todos',     icon: CheckSquare },
   { to: '/internal/rates',      label: 'Rates',     icon: TrendingUp },
   { to: '/internal/trading',    label: 'Trading',   icon: LineChart },
-  { to: '/internal/portfolio',  label: 'Portfolio', icon: PieChart },
   { to: '/internal/net-worth',  label: 'Net Worth', icon: Wallet },
   { to: '/internal/expenses',   label: 'Expenses',  icon: Receipt },
 ]
 
 const OVERFLOW_NAV = [
+  { to: '/internal/portfolio',  label: 'Portfolio', icon: PieChart },
   { to: '/internal/ec2',        label: 'EC2',      icon: Server },
   { to: '/internal/jobs',       label: 'Jobs',     icon: Activity },
   { to: '/internal/weather',    label: 'Weather',  icon: Cloud },

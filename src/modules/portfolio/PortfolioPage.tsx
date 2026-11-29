@@ -256,7 +256,7 @@ function AccountCard({
         )}
       </div>
 
-      {account.moomoo.connected && account.moomoo.total_assets != null && (
+      {account.moomoo?.connected && account.moomoo.total_assets != null && (
         <div
           style={{
             fontSize: 11,
@@ -335,7 +335,7 @@ function LeaderCard({
 }
 
 export default function PortfolioPage() {
-  const { data, isLoading, isFetching, refetch } = usePortfolio()
+  const { data, isLoading, isFetching, error, refetch } = usePortfolio()
   const [accountFilter, setAccountFilter] = useState<AccountFilter>('ALL')
   const [search, setSearch] = useState('')
   const [assetFilter, setAssetFilter] = useState<'all' | 'stock' | 'etf' | 'crypto'>('all')
@@ -454,7 +454,14 @@ export default function PortfolioPage() {
   if (!data || !scopeSummary) {
     return (
       <GlassCard style={{ padding: 24 }}>
-        <div style={{ color: '#f87171', fontSize: 14 }}>Failed to load portfolio data.</div>
+        <div style={{ color: '#f87171', fontSize: 14, fontWeight: 600 }}>
+          Failed to load portfolio data.
+        </div>
+        {error && (
+          <div style={{ color: 'var(--text-muted)', fontSize: 12, marginTop: 6, fontFamily: 'IBM Plex Mono, monospace' }}>
+            {(error as any)?.response?.data?.error || (error as any)?.message || String(error)}
+          </div>
+        )}
       </GlassCard>
     )
   }
